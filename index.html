@@ -441,7 +441,7 @@ input[type=date]{color-scheme:dark}
 <script>
 {
 /* ================== CONFIG ================== */
-const VERSION = 'v4.6.0';
+const VERSION = 'v4.7.0';
 /* Nome do sistema: troque aqui quando o nome novo estiver definido */
 const APP_NOME = 'Elevare';
 const CURIOSIDADE = 'Elevare vem do latim elevare, associado a elevar, levantar, erguer ou fazer subir.';
@@ -970,7 +970,7 @@ function vImoveis(){
         </div></div>`; }).join('')}</div>` : '<div class="card empty">Nenhum imóvel ainda.</div>'}
     <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
       <div class="note">Clique num imóvel para atualizar os valores ou registrar uma parcela paga.</div>
-      <button class="btn ac" onclick="openEditImovel()">${IC.plus}Novo imóvel</button></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn ghost" onclick="openImportGC()">${IC.refresh}Importar do Gestão de Capital</button><button class="btn ac" onclick="openEditImovel()">${IC.plus}Novo imóvel</button></div></div>
   </div>`;
 }
 
@@ -1116,7 +1116,7 @@ function pickOpt(b){
 }
 /* ---------- Importar valores das wallets do Gestão de Capital (leitura única, nada é gravado lá) ---------- */
 const GC_API = 'https://script.google.com/macros/s/AKfycbyZHYbLRRJwGtA_98QP38yjlmksNurA2TLesjawllkfrakcDfdSjwMIOsF40DVFsmQL/exec';
-let GC_LISTA = [], GC_HIST = [];
+let GC_LISTA = [], GC_HIST = [], GC_IMOV = [];
 function gcApi(fn, ...args){
   return fetch(GC_API, { method:'POST', headers:{ 'Content-Type':'text/plain;charset=utf-8' }, body: JSON.stringify({ fn, args }) })
     .then(r => r.json()).then(j => { if (!j.ok) throw new Error(j.error || 'Erro no Gestão de Capital'); return j.data; });
@@ -1127,6 +1127,28 @@ function gcWallets(raw){
     const ls = L.filter(l => l.contaId === c.id), soma = a => a.reduce((t, l) => t + (+l.valor || 0), 0);
     const v = c.dataConfirmado ? (+c.saldoConfirmado || 0) + soma(ls.filter(l => l.data > c.dataConfirmado)) : (+c.saldoInicial || 0) + soma(ls);
     return { nome: c.nome, moeda: c.moeda || 'BRL', cor: c.cor || '', valor: Math.round(v * 100) / 100 };
+  });
+}
+function gcImoveis(g){
+  const L = (g && g.lancamentos) || [], moedaConta = {};
+  ((g && g.contas) || []).forEach(c => { moedaConta[c.id] = c.moeda || 'BRL'; });
+  const r2 = v => Math.round(v * 100) / 100;
+  return ((g && g.imoveis) || []).map(im => {
+    const m = im.moeda || 'BRL', pays = L.filter(l => l.imovelId === im.id);
+    const pago = pays.reduce((a, l) => {
+      const de = moedaConta[l.contaId] || 'BRL', v = Math.abs(+l.valor || 0);
+      if (de === m) return a + v;
+      const t = (l.taxas && +l.taxas.USD) || +l.cotacao || RATES.USD || 5.4;
+      return a + (de === 'USD' && m === 'BRL' ? v * t : de === 'BRL' && m === 'USD' ? v / t : v);
+    }, 0);
+    const investido = (+im.entrada || 0) + (+im.pagoAntes || 0) + pago;
+    let devedor, liquido;
+    if (im.metodo === 'mercado'){ devedor = Math.max(0, (+im.saldoDevedorBase || 0) - pago); liquido = (+im.valorTotal || 0) - devedor; }
+    else { devedor = +im.valorTotal ? Math.max(0, +im.valorTotal - investido) : 0; liquido = investido; }
+    const lucro = im.vendaModo === 'valor' && +im.vendaValor > 0 ? (+im.vendaValor - devedor) - liquido : liquido * (+im.retorno || 0) / 100;
+    return { nome: im.nome || 'Imóvel', tipo: im.tipo || 'Outro', cor: im.cor || '', foto: im.foto || '', moeda: m,
+      mercado: r2(liquido + devedor), devedor: r2(devedor), investido: r2(investido), venda: r2(liquido + devedor + lucro),
+      pagas: (+im.parcelasPagasBase || 0) + pays.length, total: +im.parcelasTotal || 0, liquido: r2(liquido) };
   });
 }
 function openImportGC(){
@@ -1158,6 +1180,7 @@ function gcEntrar(){
 function gcMostrar(raw){
   const g = typeof raw === 'string' ? JSON.parse(raw) : raw;
   GC_LISTA = gcWallets(g);
+  GC_IMOV = gcImoveis(g);
   GC_HIST = ((g && g.saldos) || []).filter(x => x && x.data && x.valores && Object.keys(x.valores).length).sort((a, b) => a.data < b.data ? -1 : 1);
   const datas = new Set(S.saldos.map(x => x.data)), novos = GC_HIST.filter(x => !datas.has(x.data)).length;
   const chave = n => String(n || '').trim().toLowerCase(), lbl = 'cursor:pointer;margin:0;text-transform:none;letter-spacing:0;font-size:14px;color:var(--ink);font-weight:500';
@@ -1172,13 +1195,20 @@ function gcMostrar(raw){
         <span class="as-n"><input type="checkbox" class="gcChk" data-i="${i}" ${S.contas.length ? '' : 'checked'} style="width:16px;height:16px;accent-color:var(--ac)">
         <span>${esc(w.nome)}<em>${existe ? 'atualiza a wallet existente' : 'nova wallet'}</em></span></span>
         <b class="num">${esc(money(w.valor, w.moeda))}</b></label>`; }).join('') : '<div class="empty">Nenhuma wallet no Gestão de Capital</div>'}
-    <div class="hint">O histórico entra só nas datas que ainda não existem no Elevare. Nada é alterado no Gestão de Capital.</div>`;
+    <div class="as-g">Imóveis</div>
+    ${GC_IMOV.length ? GC_IMOV.map((im, i) => { const existe = S.imoveis.some(x => chave(x.nome) === chave(im.nome));
+      return `<label class="as-row" style="${lbl}">
+        <span class="as-n"><input type="checkbox" class="gcImo" data-i="${i}" ${existe ? '' : 'checked'} style="width:16px;height:16px;accent-color:var(--ac)">
+        <span>${esc(im.nome)}<em>${esc(im.tipo)} · ${existe ? 'atualiza o imóvel existente' : 'novo imóvel'}</em></span></span>
+        <b class="num">${esc(compact(im.liquido, im.moeda))}</b></label>`; }).join('') : '<div class="empty">Nenhum imóvel no Gestão de Capital</div>'}
+    <div class="hint">O histórico entra só nas datas que ainda não existem no Elevare. Imóveis com o mesmo nome são atualizados. Nada é alterado no Gestão de Capital.</div>`;
   $('#gcFoot').innerHTML = `<button class="btn ghost" onclick="closeModal()">Cancelar</button><button class="btn ac" id="gcBtn" onclick="gcImportar()">${IC.check}Importar</button>`;
 }
 function gcImportar(){
   const sel = [...document.querySelectorAll('.gcChk')].filter(x => x.checked).map(x => GC_LISTA[+x.dataset.i]);
   const hist = $('#gcHist') && $('#gcHist').checked;
-  if (!sel.length && !hist){ toast('Marque o histórico ou alguma wallet'); return; }
+  const imos = [...document.querySelectorAll('.gcImo')].filter(x => x.checked).map(x => GC_IMOV[+x.dataset.i]);
+  if (!sel.length && !hist && !imos.length){ toast('Marque o que você quer importar'); return; }
   const hoje = todayISO(), chave = n => String(n || '').trim().toLowerCase();
   let nHist = 0;
   gravarComDados(D => {
@@ -1199,8 +1229,14 @@ function gcImportar(){
       D.saldos = D.saldos.filter(x => x.data !== hoje);
       D.saldos.push({ id: uid('sd'), data: hoje, valores, taxas, contas, origem: 'importado' });
     }
+    imos.forEach((im, k) => {
+      const v = { nome: im.nome, tipo: im.tipo, cor: im.cor || COLORS[(D.imoveis.length + k) % COLORS.length], foto: im.foto, moeda: im.moeda,
+        mercado: im.mercado, devedor: im.devedor, investido: im.investido, venda: im.venda, pagas: im.pagas, total: im.total };
+      const ex = D.imoveis.find(x => chave(x.nome) === chave(im.nome));
+      if (ex) Object.assign(ex, v); else D.imoveis.push(Object.assign({ id: uid('im') }, v));
+    });
     D.saldos.sort((a, b) => a.data < b.data ? -1 : 1);
-  }, 'Importado' + (hist ? ' o histórico' : '') + (sel.length ? (hist ? ' e ' : ' ') + sel.length + (sel.length === 1 ? ' wallet' : ' wallets') : ''), $('#gcBtn'));
+  }, 'Importado ' + [hist ? 'o histórico' : '', sel.length ? sel.length + (sel.length === 1 ? ' wallet' : ' wallets') : '', imos.length ? imos.length + (imos.length === 1 ? ' imóvel' : ' imóveis') : ''].filter(Boolean).join(', '), $('#gcBtn'));
 }
 
 async function gravarComDados(muda, okMsg, btn){
