@@ -180,7 +180,7 @@ svg.i{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 .ct b{color:var(--ink);font-weight:600}
 
 /* ========== VISÃO GERAL ========== */
-.ov{flex:1;min-height:0;display:grid;gap:14px;grid-template-rows:auto minmax(0,1fr) 168px}
+.ov{flex:1;min-height:0;display:grid;gap:14px;grid-template-rows:auto minmax(0,1fr) 196px}
 .sum{grid-template-columns:repeat(4,minmax(0,1fr))!important}
 .s.res .v{font-size:26px}
 .s.res.ganho{border-color:rgba(74,222,128,.22);background:linear-gradient(180deg,rgba(74,222,128,.07),var(--sf) 70%)}
@@ -235,17 +235,32 @@ svg.i{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 .chips{display:flex;gap:5px;flex-wrap:wrap}
 .chip{font-size:11px;font-weight:600;padding:2px 7px;border-radius:6px;background:var(--sf3);color:var(--mut);white-space:nowrap}
 .chip.g{background:rgba(74,222,128,.12);color:#86EFAC}.chip.r{background:rgba(248,113,113,.12);color:#FCA5A5}
-.c-bars{display:grid;grid-template-columns:270px minmax(0,1fr);overflow:hidden}
+.c-bars{display:grid;grid-template-columns:330px minmax(0,1fr);overflow:hidden}
 .bl{padding:16px 18px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:6px}
 .bl .v{font-size:24px;font-weight:600;letter-spacing:-.035em;line-height:1.1;margin-top:4px}
 .bl{justify-content:center}
 .bars{display:flex;gap:12px;align-items:stretch;padding:14px 18px 10px;overflow-x:auto;scrollbar-width:none}
-.bar{flex:1 1 0;min-width:52px;max-width:140px;display:flex;flex-direction:column;align-items:center;gap:5px}
+.bar{flex:1 1 0;min-width:48px;max-width:140px;display:flex;flex-direction:column;align-items:center;gap:5px}
 .bar .bv{font-size:11px;font-weight:600;white-space:nowrap}
 .bar .bd{font-size:10px;font-weight:600;white-space:nowrap}
 .bar .bt{flex:1;width:100%;display:flex;align-items:flex-end;background:repeating-linear-gradient(0deg,transparent 0 5px,rgba(255,255,255,.025) 5px 6px);border-radius:8px;overflow:hidden}
-.bar .bt i{display:block;width:100%;border-radius:8px;background:var(--bar);transition:height .6s var(--ease)}
-.bar.now .bt i{background:var(--ac)}
+.bar .stk{width:100%;display:flex;flex-direction:column;border-radius:8px;overflow:hidden;transition:height .6s var(--ease)}
+.bar .stk i{display:block;min-height:0}
+.bar .stk .sr{background:#4B4B55}
+.bar .stk .su{background:#8E8EA0}
+.bar.now .stk .sr{background:color-mix(in srgb,var(--ac) 55%,#2a2a2f)}
+.bar.now .stk .su{background:var(--ac)}
+.bwrap{display:flex;flex-direction:column;min-width:0;min-height:0}
+.bleg{display:flex;gap:14px;justify-content:flex-end;padding:10px 18px 0;font-size:11px;color:var(--mut)}
+.bleg span{display:flex;align-items:center;gap:6px}
+.bleg i{width:9px;height:9px;border-radius:3px;display:block}
+.bleg .lr{background:#4B4B55}.bleg .lu{background:#8E8EA0}
+.bwrap .bars{flex:1;min-height:0;padding-top:4px}
+.bst{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px;padding-top:8px;border-top:1px solid var(--line)}
+.bst span{display:flex;flex-direction:column;line-height:1.25;min-width:0}
+.bst small{font-size:10px;color:var(--faint)}
+.bst b{font-size:13px;font-weight:600;white-space:nowrap}
+.bst em{font-style:normal;font-size:10px;color:var(--faint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bar .dt{font-size:11px;color:var(--faint);white-space:nowrap}
 .bar.now .dt{color:var(--ink);font-weight:600}
 .bar:hover .bt i{filter:brightness(1.25)}
@@ -378,7 +393,7 @@ input[type=date]{color-scheme:dark}
   .main{padding:14px 20px;gap:12px}
   .head h1{font-size:22px}
   .big .v{font-size:26px}.wv{font-size:22px;margin-top:8px}.s .v{font-size:21px}.imo-big{font-size:24px}
-  .ov{grid-template-rows:auto minmax(0,1fr) 140px}.bars{padding:10px 16px 8px;gap:10px}.it .t1{padding:6px 12px}.it .t2{padding:7px 12px 9px;gap:4px}.imo-l .kv{padding:5px 0}.bl .v{font-size:21px}
+  .ov{grid-template-rows:auto minmax(0,1fr) 178px}.bst em{display:none}.bleg{padding-top:6px}.bars{padding:10px 16px 8px;gap:10px}.it .t1{padding:6px 12px}.it .t2{padding:7px 12px 9px;gap:4px}.imo-l .kv{padding:5px 0}.bl .v{font-size:21px}
   .s{padding:11px 14px}.row{padding:6px 8px}
   .side{padding-top:14px}.side .nv{margin-bottom:10px}.nav{padding:6px 12px}.next{padding:10px 12px}.next b{font-size:15px}.next p{margin-bottom:8px}
   .grp{margin:8px 8px 3px}.wg{padding:4px 12px 2px}.wal{padding:4px 10px}.side .wsv{width:30px;height:30px}.me{padding-top:8px;margin-top:8px}
@@ -426,7 +441,7 @@ input[type=date]{color-scheme:dark}
 <script>
 {
 /* ================== CONFIG ================== */
-const VERSION = 'v4.5.0';
+const VERSION = 'v4.6.0';
 /* Nome do sistema: troque aqui quando o nome novo estiver definido */
 const APP_NOME = 'Elevare';
 const CURIOSIDADE = 'Elevare vem do latim elevare, associado a elevar, levantar, erguer ou fazer subir.';
@@ -609,8 +624,9 @@ function historico(){ return (S.saldos || []).filter(x => x.valores && Object.ke
 function painel(){
   const vals = porMoeda(), ult = ultimaAtualizacao(), h = historico();
   const ant = h.filter(x => !ult || x.data < ult), prev = ant[ant.length - 1] || null;
-  const serie = ant.map(x => ({ data:x.data, v: somaEm(x.valores, VIEW, x.taxas), tx: x.taxas && x.taxas.USD }));
-  serie.push({ data: ult || todayISO(), v: somaEm(vals, VIEW), atual:true });
+  const parte = (vv, ov) => ({ r: conv(+vv.BRL || 0, 'BRL', VIEW, ov), u: somaEm(Object.fromEntries(Object.entries(vv).filter(([m]) => m !== 'BRL')), VIEW, ov) });
+  const serie = ant.map(x => Object.assign({ data:x.data, v: somaEm(x.valores, VIEW, x.taxas), tx: x.taxas && x.taxas.USD }, parte(x.valores, x.taxas)));
+  serie.push(Object.assign({ data: ult || todayISO(), v: somaEm(vals, VIEW), atual:true }, parte(vals)));
   return { vals, ult, prev, serie, total: somaEm(vals, VIEW), prevTotal: prev ? somaEm(prev.valores, VIEW, prev.taxas) : null };
 }
 const MES_N = ['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
@@ -803,8 +819,9 @@ function render(){
       <button class="${TAB === 'imoveis' ? 'on' : ''}" onclick="setTab('imoveis')">${IC.home}Imóveis</button>
       <button class="${TAB === 'historico' ? 'on' : ''}" onclick="setTab('historico')">${IC.clock}Histórico</button>
     </nav>
-  </div>`;
+  </div>`;  if (TAB === 'geral') rolarBarras();
 }
+function rolarBarras(){ requestAnimationFrame(() => { const b = $('.bars'); if (b) b.scrollLeft = b.scrollWidth; }); }
 function setTab(t){ TAB = t; render(); window.scrollTo({ top:0 }); }
 function setView(c){ VIEW = c; try { localStorage.setItem('sd_view', c); } catch(e){} render(); }
 function nextPal(){ const i = PALS.findIndex(x => x[0] === PAL); setPal(PALS[(i + 1) % PALS.length][0]); toast('Paleta ' + PALS[(i + 1) % PALS.length][2]); }
@@ -899,21 +916,31 @@ function resCard(){
 
 /* ---------- Gráfico de barras: uma barra por atualização ---------- */
 function barras(D){
-  const s = D.serie.slice(-12), max = Math.max(...s.map(p => p.v), 1);
+  const s = D.serie.slice(-14), max = Math.max(...s.map(p => p.v), 1), todos = D.serie;
+  const maior = todos.reduce((a, p) => p.v > a.v ? p : a, todos[0]);
+  const rs = resultadosMes().filter(r => r.brl !== null), media = rs.length ? rs.reduce((a, r) => a + (VIEW === 'BRL' ? r.brl : r.usd), 0) / rs.length : null;
+  const ganhos = rs.filter(r => r.brl >= 0).length;
   return `<div class="card c-bars">
     <div class="bl">
       <div class="ch"><span class="ct">Evolução das contas</span>
         <div class="seg"><button class="${VIEW === 'BRL' ? 'on' : ''}" onclick="setView('BRL')">R$</button><button class="${VIEW === 'USD' ? 'on' : ''}" onclick="setView('USD')">US$</button></div></div>
       <span class="v num">${bigMoney(D.total, VIEW)}</span>
       <span style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">${dl(D.total, D.prevTotal, VIEW)}<span class="mut" style="font-size:11px">${D.prev ? 'desde ' + dCurta(D.prev.data) : ''}</span></span>
+      ${todos.length > 1 ? `<div class="bst">
+        <span><small>Maior saldo</small><b class="num">${esc(compact(maior.v, VIEW))}</b><em>${maior.atual ? 'agora' : dCurta(maior.data)}</em></span>
+        <span><small>Média por mês</small><b class="num ${media === null ? '' : media >= 0 ? 'pos' : 'neg'}">${media === null ? '–' : (media >= 0 ? '+' : '−') + esc(compact(Math.abs(media), VIEW))}</b><em>${ganhos} de ${rs.length} meses no positivo</em></span>
+        <span><small>Atualizações</small><b class="num">${todos.length}</b><em>desde ${dCurta(todos[0].data)}</em></span></div>` : ''}
     </div>
-    <div class="bars">${s.map((p, i) => {
-      const d = i ? p.v - s[i-1].v : null;
-      return `<div class="bar ${p.atual ? 'now' : ''}" title="${p.atual ? 'Agora, dólar de hoje' : dLonga(p.data) + (p.tx ? ' · US$ 1 = R$ ' + nf(p.tx, 2) : '')}: ${esc(money(p.v, VIEW))}">
-        <span class="bv num">${esc(compact(p.v, VIEW).replace(sym(VIEW) + ' ', ''))}</span>
-        <span class="bd num ${d === null ? 'mut' : d >= 0 ? 'pos' : 'neg'}">${d === null ? 'início' : (d >= 0 ? '+' : '−') + esc(compact(Math.abs(d), VIEW).replace(sym(VIEW) + ' ', ''))}</span>
-        <div class="bt"><i style="height:${(p.v / max * 100).toFixed(1)}%"></i></div>
-        <span class="dt">${p.atual ? 'agora' : dCurta(p.data)}</span></div>`; }).join('')}</div>
+    <div class="bwrap">
+      <div class="bleg"><span><i class="lr"></i>Real</span><span><i class="lu"></i>Dólar</span></div>
+      <div class="bars">${s.map((p, i) => {
+        const d = i ? p.v - s[i-1].v : null, h = p.v / max * 100, tot = (p.r + p.u) || 1;
+        return `<div class="bar ${p.atual ? 'now' : ''}" title="${p.atual ? 'Agora, dólar de hoje' : dLonga(p.data) + (p.tx ? ' · US$ 1 = R$ ' + nf(p.tx, 2) : '')}&#10;Total ${esc(money(p.v, VIEW))}&#10;Real ${esc(money(p.r, VIEW))}&#10;Dólar ${esc(money(p.u, VIEW))}">
+          <span class="bv num">${esc(compact(p.v, VIEW).replace(sym(VIEW) + ' ', ''))}</span>
+          <span class="bd num ${d === null ? 'mut' : d >= 0 ? 'pos' : 'neg'}">${d === null ? 'início' : (d >= 0 ? '+' : '−') + esc(compact(Math.abs(d), VIEW).replace(sym(VIEW) + ' ', ''))}</span>
+          <div class="bt"><div class="stk" style="height:${h.toFixed(1)}%"><i class="su" style="flex:${(p.u / tot).toFixed(4)}"></i><i class="sr" style="flex:${(p.r / tot).toFixed(4)}"></i></div></div>
+          <span class="dt">${p.atual ? 'agora' : dCurta(p.data)}</span></div>`; }).join('')}</div>
+    </div>
   </div>`;
 }
 
@@ -953,7 +980,8 @@ function vHistorico(){
   if (!h.length) return '<div class="pane"><div class="card empty">As atualizações que você salvar aparecem aqui.</div></div>';
   const rs = resultadosMes().slice().reverse();
   return `<div class="pane">
-    <div class="sec2">Resultado por mês</div>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><div class="sec2">Resultado por mês</div>
+      <button class="btn ghost" onclick="openImportGC()">${IC.refresh}Importar histórico do Gestão de Capital</button></div>
     <div class="meses">${rs.map(r => { const g = r.brl === null ? null : r.brl >= 0;
       return `<div class="card mes ${g === null ? '' : g ? 'ganho' : 'perda'}"><small>${r.nome} ${r.ano}${r.atual ? ' · até agora' : ''}</small>
         <b class="num ${g === null ? 'mut' : g ? 'pos' : 'neg'}">${g === null ? 'início' : (g ? '+' : '−') + esc(compact(Math.abs(r.brl), 'BRL'))}</b>
@@ -1088,7 +1116,7 @@ function pickOpt(b){
 }
 /* ---------- Importar valores das wallets do Gestão de Capital (leitura única, nada é gravado lá) ---------- */
 const GC_API = 'https://script.google.com/macros/s/AKfycbyZHYbLRRJwGtA_98QP38yjlmksNurA2TLesjawllkfrakcDfdSjwMIOsF40DVFsmQL/exec';
-let GC_LISTA = [];
+let GC_LISTA = [], GC_HIST = [];
 function gcApi(fn, ...args){
   return fetch(GC_API, { method:'POST', headers:{ 'Content-Type':'text/plain;charset=utf-8' }, body: JSON.stringify({ fn, args }) })
     .then(r => r.json()).then(j => { if (!j.ok) throw new Error(j.error || 'Erro no Gestão de Capital'); return j.data; });
@@ -1128,34 +1156,51 @@ function gcEntrar(){
   }).catch(e => { b.disabled = false; b.textContent = 'Entrar e ler'; m.textContent = 'Sem conexão com o Gestão de Capital (' + e.message + ')'; });
 }
 function gcMostrar(raw){
-  GC_LISTA = gcWallets(raw);
-  if (!GC_LISTA.length){ $('#gcBody').innerHTML = '<div class="empty">Nenhuma wallet encontrada no Gestão de Capital.</div>'; return; }
-  const chave = n => String(n || '').trim().toLowerCase();
-  $('#gcBody').innerHTML = `<p class="mut" style="font-size:13px;margin-bottom:8px">Valores de hoje no Gestão de Capital. Wallets com o mesmo nome são atualizadas, as outras são criadas.</p>
-    ${GC_LISTA.map((w, i) => { const existe = S.contas.some(c => chave(c.nome) === chave(w.nome));
-      return `<label class="as-row" style="cursor:pointer;margin:0;text-transform:none;letter-spacing:0;font-size:14px;color:var(--ink);font-weight:500">
-        <span class="as-n"><input type="checkbox" class="gcChk" data-i="${i}" checked style="width:16px;height:16px;accent-color:var(--ac)">
+  const g = typeof raw === 'string' ? JSON.parse(raw) : raw;
+  GC_LISTA = gcWallets(g);
+  GC_HIST = ((g && g.saldos) || []).filter(x => x && x.data && x.valores && Object.keys(x.valores).length).sort((a, b) => a.data < b.data ? -1 : 1);
+  const datas = new Set(S.saldos.map(x => x.data)), novos = GC_HIST.filter(x => !datas.has(x.data)).length;
+  const chave = n => String(n || '').trim().toLowerCase(), lbl = 'cursor:pointer;margin:0;text-transform:none;letter-spacing:0;font-size:14px;color:var(--ink);font-weight:500';
+  $('#gcBody').innerHTML = `
+    <div class="as-g" style="margin-top:0">Histórico de saldos</div>
+    <label class="as-row" style="${lbl}"><span class="as-n"><input type="checkbox" id="gcHist" ${novos ? 'checked' : 'disabled'} style="width:16px;height:16px;accent-color:var(--ac)">
+      <span>Trazer o histórico<em>${GC_HIST.length ? GC_HIST.length + ' registros, de ' + dCurta(GC_HIST[0].data) + ' a ' + dCurta(GC_HIST[GC_HIST.length - 1].data) + (novos < GC_HIST.length ? ' · ' + (GC_HIST.length - novos) + ' já estão no Elevare' : '') : 'nenhum registro no Gestão de Capital'}</em></span></span>
+      <b class="num">${novos} ${novos === 1 ? 'novo' : 'novos'}</b></label>
+    <div class="as-g">Valores de hoje das wallets</div>
+    ${GC_LISTA.length ? GC_LISTA.map((w, i) => { const existe = S.contas.some(c => chave(c.nome) === chave(w.nome));
+      return `<label class="as-row" style="${lbl}">
+        <span class="as-n"><input type="checkbox" class="gcChk" data-i="${i}" ${S.contas.length ? '' : 'checked'} style="width:16px;height:16px;accent-color:var(--ac)">
         <span>${esc(w.nome)}<em>${existe ? 'atualiza a wallet existente' : 'nova wallet'}</em></span></span>
-        <b class="num">${esc(money(w.valor, w.moeda))}</b></label>`; }).join('')}`;
+        <b class="num">${esc(money(w.valor, w.moeda))}</b></label>`; }).join('') : '<div class="empty">Nenhuma wallet no Gestão de Capital</div>'}
+    <div class="hint">O histórico entra só nas datas que ainda não existem no Elevare. Nada é alterado no Gestão de Capital.</div>`;
   $('#gcFoot').innerHTML = `<button class="btn ghost" onclick="closeModal()">Cancelar</button><button class="btn ac" id="gcBtn" onclick="gcImportar()">${IC.check}Importar</button>`;
 }
 function gcImportar(){
   const sel = [...document.querySelectorAll('.gcChk')].filter(x => x.checked).map(x => GC_LISTA[+x.dataset.i]);
-  if (!sel.length){ toast('Marque pelo menos uma wallet'); return; }
+  const hist = $('#gcHist') && $('#gcHist').checked;
+  if (!sel.length && !hist){ toast('Marque o histórico ou alguma wallet'); return; }
   const hoje = todayISO(), chave = n => String(n || '').trim().toLowerCase();
+  let nHist = 0;
   gravarComDados(D => {
-    sel.forEach((w, k) => {
-      let c = D.contas.find(x => chave(x.nome) === chave(w.nome));
-      if (!c){ c = { id: uid('w'), nome: w.nome, moeda: w.moeda, cor: w.cor || COLORS[(D.contas.length + k) % COLORS.length] }; D.contas.push(c); }
-      c.saldoConfirmado = w.valor; c.dataConfirmado = hoje;
-    });
-    /* registro do dia no histórico, com o total de todas as wallets */
-    const valores = {}, contas = {};
-    D.contas.forEach(c => { const m = c.moeda || 'BRL', v = c.dataConfirmado ? +c.saldoConfirmado || 0 : +c.saldoInicial || 0; valores[m] = (valores[m] || 0) + v; contas[c.id] = v; });
-    const taxas = {}; Object.keys(valores).forEach(m => { if (m !== 'BRL') taxas[m] = RATES[m] || 0; });
-    D.saldos = D.saldos.filter(x => x.data !== hoje);
-    D.saldos.push({ id: uid('sd'), data: hoje, valores, taxas, contas, origem: 'importado' });
-  }, sel.length + (sel.length === 1 ? ' wallet importada' : ' wallets importadas'), $('#gcBtn'));
+    if (hist){
+      const datas = new Set(D.saldos.map(x => x.data));
+      GC_HIST.forEach(x => { if (datas.has(x.data)) return; D.saldos.push({ id: uid('sd'), data: x.data, valores: Object.assign({}, x.valores), taxas: Object.assign({}, x.taxas || {}), origem: 'gestao' }); nHist++; });
+    }
+    if (sel.length){
+      sel.forEach((w, k) => {
+        let c = D.contas.find(x => chave(x.nome) === chave(w.nome));
+        if (!c){ c = { id: uid('w'), nome: w.nome, moeda: w.moeda, cor: w.cor || COLORS[(D.contas.length + k) % COLORS.length] }; D.contas.push(c); }
+        c.saldoConfirmado = w.valor; c.dataConfirmado = hoje;
+      });
+      /* registro do dia no histórico, com o total de todas as wallets */
+      const valores = {}, contas = {};
+      D.contas.forEach(c => { const m = c.moeda || 'BRL', v = c.dataConfirmado ? +c.saldoConfirmado || 0 : +c.saldoInicial || 0; valores[m] = (valores[m] || 0) + v; contas[c.id] = v; });
+      const taxas = {}; Object.keys(valores).forEach(m => { if (m !== 'BRL') taxas[m] = RATES[m] || 0; });
+      D.saldos = D.saldos.filter(x => x.data !== hoje);
+      D.saldos.push({ id: uid('sd'), data: hoje, valores, taxas, contas, origem: 'importado' });
+    }
+    D.saldos.sort((a, b) => a.data < b.data ? -1 : 1);
+  }, 'Importado' + (hist ? ' o histórico' : '') + (sel.length ? (hist ? ' e ' : ' ') + sel.length + (sel.length === 1 ? ' wallet' : ' wallets') : ''), $('#gcBtn'));
 }
 
 async function gravarComDados(muda, okMsg, btn){
