@@ -397,7 +397,7 @@ input[type=date]{color-scheme:dark}
 <script>
 {
 /* ================== CONFIG ================== */
-const VERSION = 'v4.0.0';
+const VERSION = 'v4.1.0';
 /* Nome do sistema: troque aqui quando o nome novo estiver definido */
 const APP_NOME = 'Elevare';
 const CURIOSIDADE = 'Elevare vem do latim elevare, associado a elevar, levantar, erguer ou fazer subir.';
@@ -664,7 +664,7 @@ function carregar(){
   if (!S) $('#app').innerHTML = '<div class="loading">Carregando seus saldos</div>';
   return api('loadData', TOKEN).then(raw => {
     S = parseData(raw); render(); loadFX();
-    if (S.aviso && !S.contas.length) toast('A cópia do Gestão de Capital não funcionou (' + S.aviso + '). Cadastre as wallets pelo +.');
+    if (!S.contas.length) toast('Bem-vindo ao Elevare. Comece adicionando suas wallets pelo +.');
   })
     .catch(e => isAuth(e) ? showLogin('Sua sessão expirou. Entre de novo.') : showLoadErr(e));
 }
@@ -784,7 +784,10 @@ function vGeral(){
       ${resCard()}
     </div>
 
-    <div class="c-wl">
+    ${!S.contas.length ? `<div class="card" style="display:grid;place-items:center;text-align:center;padding:30px;min-height:0">
+      <div><h3 style="font-size:20px;font-weight:600;letter-spacing:-.02em">Nenhuma wallet ainda</h3>
+      <p class="mut" style="margin:6px 0 16px">Adicione suas contas (Nubank, Wise, Chase...) com o saldo de hoje.</p>
+      <button class="btn ac" onclick="openEditWallet()">${IC.plus}Adicionar wallet</button></div></div>` : `<div class="c-wl">
       ${['BRL','USD'].map(m => { const k = m === 'BRL' ? { body:'#1A1024', k2:'#6D28D9' } : { body:'#0B1530', k2:'#1D4ED8' };
         const cs = S.contas.map((c, i) => ({ c, i })).filter(x => (x.c.moeda || 'BRL') === m), v = D.vals[m] || 0, o = m === 'BRL' ? 'USD' : 'BRL';
         const pc = somBRL ? conv(v, m, 'BRL') / somBRL * 100 : 0;
@@ -798,7 +801,7 @@ function vGeral(){
             <div class="gl">${cs.map(({ c, i }) => `<button class="gc" style="--acc:${accVar(c.cor, i)}" onclick="openWallet('${c.id}')"><span class="dot"></span>${esc(c.nome)}<b class="num">${esc(compact(contaSaldo(c), m))}</b></button>`).join('') || '<span class="mut">Nenhuma conta</span>'}</div>
           </div>
         </div>`; }).join('')}
-    </div>
+    </div>`}
 
     ${barras(D)}
   </div>`;
@@ -1051,7 +1054,7 @@ function openAtualizar(foco){
         <span class="as-n"><span class="dot"></span><span>${esc(c.nome)}<em>${c.dataConfirmado ? 'último ' + dCurta(c.dataConfirmado) : 'sem conferência'}</em></span></span>
         <div class="as-in"><span>${esc(sym(m))}</span><input id="as_${c.id}" data-m="${esc(m)}" inputmode="decimal" value="${fmtIn(contaSaldo(c))}" onfocus="this.select()" oninput="somaAtualizar()"></div></div>`).join('')).join('')}
       <div class="as-sum" id="asSum"></div>
-      <div class="hint">Digite o que aparece hoje em cada banco. O registro entra no histórico daqui e no gráfico de evolução do Gestão de Capital.</div>
+      <div class="hint">Digite o que aparece hoje em cada banco. O registro entra no histórico e no gráfico do Elevare.</div>
     </div>
     <div class="mfoot"><button class="btn ghost" onclick="closeModal()">Cancelar</button><button class="btn ac" id="asBtn" onclick="salvarSaldos()">${IC.check}Salvar saldos</button></div>`);
   somaAtualizar();
@@ -1062,7 +1065,7 @@ function somaAtualizar(){
   const el = $('#asSum'); if (!el) return;
   el.innerHTML = `<span class="num">${esc(money(t.BRL || 0, 'BRL'))} · ${esc(money(t.USD || 0, 'USD'))}</span><span class="num">Somados ${esc(money(somaEm(t, 'BRL'), 'BRL'))}</span>`;
 }
-/* Busca os dados mais novos antes de salvar para não apagar nada feito no Gestão de Capital */
+/* Busca os dados mais novos antes de salvar para não perder nada feito em outro aparelho */
 async function salvarSaldos(so){
   const data = ($('#as_data') || $('#wm_data')).value || todayISO(), novos = {};
   S.contas.forEach(c => { if (so && c.id !== so) return; const el = $('#as_' + c.id); if (el) novos[c.id] = parseNum(el.value); });
