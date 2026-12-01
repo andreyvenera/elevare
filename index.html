@@ -441,7 +441,7 @@ input[type=date]{color-scheme:dark}
 <script>
 {
 /* ================== CONFIG ================== */
-const VERSION = 'v4.7.0';
+const VERSION = 'v4.7.1';
 /* Nome do sistema: troque aqui quando o nome novo estiver definido */
 const APP_NOME = 'Elevare';
 const CURIOSIDADE = 'Elevare vem do latim elevare, associado a elevar, levantar, erguer ou fazer subir.';
@@ -624,7 +624,7 @@ function historico(){ return (S.saldos || []).filter(x => x.valores && Object.ke
 function painel(){
   const vals = porMoeda(), ult = ultimaAtualizacao(), h = historico();
   const ant = h.filter(x => !ult || x.data < ult), prev = ant[ant.length - 1] || null;
-  const parte = (vv, ov) => ({ r: conv(+vv.BRL || 0, 'BRL', VIEW, ov), u: somaEm(Object.fromEntries(Object.entries(vv).filter(([m]) => m !== 'BRL')), VIEW, ov) });
+  const parte = (vv, ov) => ({ r: conv(+vv.BRL || 0, 'BRL', VIEW, ov), u: somaEm(Object.fromEntries(Object.entries(vv).filter(([m]) => m !== 'BRL')), VIEW, ov), rRaw: +vv.BRL || 0, uRaw: +vv.USD || 0 });
   const serie = ant.map(x => Object.assign({ data:x.data, v: somaEm(x.valores, VIEW, x.taxas), tx: x.taxas && x.taxas.USD }, parte(x.valores, x.taxas)));
   serie.push(Object.assign({ data: ult || todayISO(), v: somaEm(vals, VIEW), atual:true }, parte(vals)));
   return { vals, ult, prev, serie, total: somaEm(vals, VIEW), prevTotal: prev ? somaEm(prev.valores, VIEW, prev.taxas) : null };
@@ -935,7 +935,7 @@ function barras(D){
       <div class="bleg"><span><i class="lr"></i>Real</span><span><i class="lu"></i>Dólar</span></div>
       <div class="bars">${s.map((p, i) => {
         const d = i ? p.v - s[i-1].v : null, h = p.v / max * 100, tot = (p.r + p.u) || 1;
-        return `<div class="bar ${p.atual ? 'now' : ''}" title="${p.atual ? 'Agora, dólar de hoje' : dLonga(p.data) + (p.tx ? ' · US$ 1 = R$ ' + nf(p.tx, 2) : '')}&#10;Total ${esc(money(p.v, VIEW))}&#10;Real ${esc(money(p.r, VIEW))}&#10;Dólar ${esc(money(p.u, VIEW))}">
+        return `<div class="bar ${p.atual ? 'now' : ''}" title="${p.atual ? 'Agora, dólar de hoje' : dLonga(p.data) + (p.tx ? ' · US$ 1 = R$ ' + nf(p.tx, 2) : '')}&#10;Total ${esc(money(p.v, VIEW))}&#10;Real ${esc(money(p.rRaw, 'BRL'))}${VIEW === 'BRL' ? '' : ' (≈ ' + esc(money(p.r, VIEW)) + ')'}&#10;Dólar ${esc(money(p.uRaw, 'USD'))}${VIEW === 'USD' ? '' : ' (≈ ' + esc(money(p.u, VIEW)) + ')'}">
           <span class="bv num">${esc(compact(p.v, VIEW).replace(sym(VIEW) + ' ', ''))}</span>
           <span class="bd num ${d === null ? 'mut' : d >= 0 ? 'pos' : 'neg'}">${d === null ? 'início' : (d >= 0 ? '+' : '−') + esc(compact(Math.abs(d), VIEW).replace(sym(VIEW) + ' ', ''))}</span>
           <div class="bt"><div class="stk" style="height:${h.toFixed(1)}%"><i class="su" style="flex:${(p.u / tot).toFixed(4)}"></i><i class="sr" style="flex:${(p.r / tot).toFixed(4)}"></i></div></div>
